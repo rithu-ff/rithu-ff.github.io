@@ -1,0 +1,19 @@
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rithu FF APK Store</title>
+<style>body{background:#000;color:#fff;font-family:sans-serif;margin:0;padding:16px}
+h1{text-align:center;color:#ffb300}
+input{width:100%;padding:14px;border-radius:14px;background:#111;color:#fff;border:1px solid red;box-sizing:border-box}
+.card{background:#111;border:1px solid red;border-radius:16px;padding:16px;margin:14px 0;display:flex;justify-content:space-between;align-items:center}
+a{background:red;color:#fff;padding:12px 18px;border-radius:12px;text-decoration:none;font-weight:bold}
+small{color:#aaa}</style></head><body>
+<h1>♛ RITHU FF APK STORE ♛</h1>
+<input id="q" placeholder="App search pannunga..." oninput="filterApps()">
+<div id="list"></div>
+<script>
+let apps=[
+{name:"Rithu FF App",desc:"Official app - seekiram varum",file:"apps/rithu-ff.apk",icon:"🎮"}
+];
+function show(a){list.innerHTML=a.map(x=>`<div class="card"><div><b>${x.icon} ${x.name}</b><br><small>${x.desc}</small></div><a href="${x.file}" download>DOWNLOAD</a></div>`).join('')||'<p>App kaanala</p>'}
+function filterApps(){show(apps.filter(x=>x.name.toLowerCase().includes(q.value.toLowerCase())))}
+show(apps);
+</script></body></html>
