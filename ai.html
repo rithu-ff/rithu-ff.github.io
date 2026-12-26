@@ -12,7 +12,7 @@ input{flex:1;padding:15px;border-radius:24px;background:#2f2f2f;color:#fff;borde
 button{background:#fff;color:#000;border:0;width:48px;border-radius:50%;font-size:20px;font-weight:bold}</style></head><body>
 <header>♛ <span>RITHU AI</span> ♛</header>
 <div id="msgs"><div class="msg ai">Vanakkam! Hello! Namaste! Naan Rithu AI 🌍 Endha language-layum kelunga, adhe language-la badhil solren 😎</div></div>
-<div id="bar"><input id="text" placeholder="Message Rithu AI..."><button onclick="send()">↑</button></div>
+<div id="bar"><button onclick="file.click()">+</button><input type="file" id="file" accept="image/*" hidden><input id="text" placeholder="Message Rithu AI..."><button onclick="send()">↑</button></div>
 <script>
 function add(t,c){let d=document.createElement("div");d.className="msg "+c;d.innerText=t;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d}
 async function send(){let q=text.value.trim();if(!q)return;add(q,"me");text.value="";
@@ -24,9 +24,25 @@ img.style="width:100%;border-radius:14px;margin-top:8px";
 img.onload=()=>{d.innerText="Indhanga unga photo 😎";d.appendChild(img);msgs.scrollTop=msgs.scrollHeight};
 img.onerror=()=>d.innerText="Photo varala, thirumba try pannunga";
 return}
+
+if(myImg && /black white|blur|bright|cartoon|background black|normal/i.test(q)){
+if(/black white/i.test(q))myImg.style.filter="grayscale(1) contrast(1.2)";
+else if(/blur/i.test(q))myImg.style.filter="blur(4px)";
+else if(/bright/i.test(q))myImg.style.filter="brightness(1.4) saturate(1.5)";
+else if(/cartoon/i.test(q))myImg.style.filter="saturate(2.5) contrast(1.4)";
+else if(/background black/i.test(q)){myImg.style.background="#000";myImg.style.filter="contrast(1.3) brightness(.9)"}
+else myImg.style.filter="none";
+add("Edit panniten 😎 Photo-va long press panni save pannikalam","ai");return}
 let wait=add("Yosikkiren...","ai");
 try{let r=await fetch("https://text.pollinations.ai/"+encodeURIComponent("You are Rithu AI. Detect the user language automatically and reply in the SAME language and script. You know Tamil, Tanglish, English, Hindi, Telugu, Malayalam, Kannada, Urdu, Arabic, French, Spanish and all world languages. Be friendly and short. User: "+q));
 wait.innerText=await r.text()}catch(e){wait.innerText="Sorry, connection problem. Thirumba try pannunga."}
 msgs.scrollTop=msgs.scrollHeight}
+
+let myImg=null;
+file.onchange=()=>{let f=file.files[0];if(!f)return;
+let url=URL.createObjectURL(f);
+let d=add("Unga photo vandhuruchu 📸 Ippo sollunga: black white, blur, bright, cartoon, illa background black","ai");
+myImg=document.createElement("img");myImg.src=url;myImg.id="myphoto";
+myImg.style="width:100%;border-radius:14px;margin-top:8px";d.appendChild(myImg)};
 text.onkeydown=e=>{if(e.key=="Enter")send()}
 </script></body></html>
