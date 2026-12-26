@@ -16,6 +16,14 @@ button{background:#fff;color:#000;border:0;width:48px;border-radius:50%;font-siz
 <script>
 function add(t,c){let d=document.createElement("div");d.className="msg "+c;d.innerText=t;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d}
 async function send(){let q=text.value.trim();if(!q)return;add(q,"me");text.value="";
+if(/varai|draw|image|photo|picture|create.*pic/i.test(q)){
+let d=add("Photo create pandren... 🎨","ai");
+let img=document.createElement("img");
+img.src="https://image.pollinations.ai/prompt/"+encodeURIComponent(q)+"?width=1024&height=1024&nologo=true";
+img.style="width:100%;border-radius:14px;margin-top:8px";
+img.onload=()=>{d.innerText="Indhanga unga photo 😎";d.appendChild(img);msgs.scrollTop=msgs.scrollHeight};
+img.onerror=()=>d.innerText="Photo varala, thirumba try pannunga";
+return}
 let wait=add("Yosikkiren...","ai");
 try{let r=await fetch("https://text.pollinations.ai/"+encodeURIComponent("You are Rithu AI. Detect the user language automatically and reply in the SAME language and script. You know Tamil, Tanglish, English, Hindi, Telugu, Malayalam, Kannada, Urdu, Arabic, French, Spanish and all world languages. Be friendly and short. User: "+q));
 wait.innerText=await r.text()}catch(e){wait.innerText="Sorry, connection problem. Thirumba try pannunga."}
