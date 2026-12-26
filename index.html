@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rithu-FF All in One</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@700&display=swap" rel="stylesheet">
+<style id="gaming-bg">
+body{
+background:#050005 !important;
+color:white !important;
+overflow-x:hidden;
+}
+body::before{
+content:"BOOYAH";
+position:fixed;
+inset:0;
+display:flex;
+align-items:center;
+justify-content:center;
+font-family:Arial Black,sans-serif;
+font-size:18vw;
+font-weight:900;
+color:rgba(255,0,51,.10);
+text-shadow:0 0 60px rgba(255,60,0,.45);
+z-index:-2;
+pointer-events:none;
+}
+body::after{
+content:"";
+position:fixed;
+inset:0;
+background:
+radial-gradient(circle at 50% -10%,rgba(255,80,0,.75),transparent 45%),
+radial-gradient(circle at -10% 90%,rgba(255,0,51,.65),transparent 42%),
+radial-gradient(circle at 110% 90%,rgba(255,170,0,.55),transparent 42%),
+repeating-linear-gradient(45deg,rgba(255,255,255,.025) 0 2px,transparent 2px 18px),
+linear-gradient(180deg,#200000,#000 55%,#2b0500);
+z-index:-3;
+pointer-events:none;
+}
+canvas{opacity:.18 !important;z-index:-1 !important;}
+section,#toolSearchBox{
+background:rgba(0,0,0,.68) !important;
+backdrop-filter:blur(4px);
+border:1px solid rgba(255,0,51,.7) !important;
+border-radius:22px;
+box-shadow:0 0 30px rgba(255,0,51,.35);
+}
+</style>
+<meta name="google-site-verification" content="-tWBl7fwownpKFUStFI-IoLzXGGiG5tRx3HnJ4CeZJ8" /></head>
+<body>
+<nav>
+  <b>Rithu-FF All in One</b>
+  <div><a href="#about">About</a> <a href="#skills">Skills</a> <a href="#contact">Contact</a></div>
+</nav>
+
+<header><img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=1200" class="hack-img">
+  <h1>Hi, I'm <span>Rithu-FF All in One</span></h1>
+  <p>Welcome to my portfolio website</p>
+  <a class="btn" href="#contact">Contact Me</a>
+</header>
+
+<section id="about">
+  <h2>About Me</h2>
+  <p>Welcome to my digital world. No limits.</p>
+</section>
+
+<section id="skills">
+  <h2>My Skills</h2>
+  <div class="card">HTML</div>
+  <div class="card">CSS</div>
+  <div class="card">JavaScript</div>
+  <div class="card">Termux</div>
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <p>Enna contact to keezha button-a click please</p>
+  <button onclick="hello()">Say Hello</button>
+  <p id="msg"></p>
+</section>
+
+<footer>Made by Rithu-FF All in One</footer>
+<script src="script.js"></script>
+</body>
+</html>
+<section>
+  <div class="gift"><div style="font-size:50px">🎁</div><h2>Yourlukku Oru Surprise Irukku!</h2><p>Claim to keezha click please</p></div>
+  <button onclick="prank()">Claim Pannyour</button>
+  <pre id="terminal" style="display:none" style="text-align:left;background:black;color:#00ff41;padding:20px;margin:20px auto;max-width:600px;border:1px solid #00ff41;min-height:180px;white-space:pre-wrap;"></pre>
+</section>
+<section id="password">
+  <h2>Password Generator</h2>
+  <p>Strong password create please</p>
+  <div id="passBox" style="background:black;color:#ff0033;border:1px solid #ff0033;padding:18px;margin:20px auto;max-width:500px;font-size:20px;word-break:break-all;">Click Generate</div>
+  
+  <p>Length: <span id="lenVal">16</span></p>
+  <input type="range" id="passLen" min="8" max="32" value="16" oninput="document.getElementById('lenVal').innerText=this.value" style="width:80%;max-width:400px;accent-color:#ff0033;">
+  <div style="background:#33000d;height:10px;max-width:500px;margin:15px auto;border-radius:5px;">
+    <div id="strength" style="height:10px;width:0;background:#ff0033;border-radius:5px;"></div>
+  </div>
+  <p id="strengthText"></p>
+<button onclick="genPass()">Generate</button>
+  <button onclick="copyPass()">Copy</button>
+  <p id="copyMsg"></p>
+</section>
+<section id="qr">
+  <h2>QR Code Generator</h2>
+  <p>Your name illa link type please</p>
+  <input id="qrText" type="text" placeholder="Rithu-FF All in One" style="padding:14px;width:85%;max-width:450px;background:black;color:white;border:1px solid #ff0033;border-radius:10px;font-size:17px;text-align:center;">
+  <br><br>
+  <button onclick="genQR()">QR Create</button>
+  <br><br>
+  <img id="qrImg" style="display:none;width:230px;border:3px solid #ff0033;border-radius:15px;box-shadow:0 0 25px #ff0033;">
+</section>
+<section id="ff">
+  <h2>Free Fire Nickname Generator</h2>
+  <p>Your type your name please, stylish name create aagum</p>
+  <input id="ffName" type="text" value="Rithu" style="padding:14px;width:85%;max-width:450px;background:black;color:white;border:1px solid #ff0033;border-radius:10px;font-size:17px;text-align:center;">
+  <br><br>
+  <button onclick="genFF()">Stylish Name Create</button>
+  <div id="ffList" style="max-width:500px;margin:20px auto;"></div>
+  <p id="ffMsg"></p>
+</section>
+<section id="symbols">
+  <h2>Crown Symbols</h2>
+  <p>Symbol-a click to copy aayidum</p>
+  <div id="symbolBox" style="max-width:550px;margin:auto;"></div>
+  <p id="symMsg"></p>
+</section>
+<section id="sensi">
+  <h2>Free Fire Sensitivity</h2>
+  <p>Your mobile type your name please</p>
+  <input id="mobileName" type="text" placeholder="Redmi Note 12" style="padding:14px;width:85%;max-width:450px;background:black;color:white;border:1px solid #ff0033;border-radius:10px;font-size:17px;text-align:center;">
+  <br><br>
+  <button onclick="genSensi()">Sensitivity Show</button>
+  <div id="sensiBox" style="max-width:500px;margin:20px auto;text-align:left;"></div>
+</section>
+<section id="font"><h2>Stylish Font Generator</h2>
+<input id="fontName" value="Rithu" style="padding:14px;width:85%;max-width:450px;background:black;color:white;border:1px solid #ff0033;border-radius:10px;text-align:center;"><br><br>
+<button onclick="genFont()">Font Change</button>
+<div id="fontBox" style="max-width:500px;margin:20px auto;"></div></section>
+<section id="sensipro"><h2>Sensitivity Pro</h2>
+<input id="proMobile" placeholder="Mobile name" style="padding:14px;width:85%;max-width:450px;background:black;color:white;border:1px solid #ff0033;border-radius:10px;text-align:center;"><br><br>
+<select id="finger" style="padding:14px;background:black;color:white;border:1px solid #ff0033;border-radius:10px;">
+<option value="0">2 Finger</option><option value="3">3 Finger</option><option value="5">4 Finger</option></select><br><br>
+<button onclick="genPro()">Sensitivity Show</button>
+<div id="proBox" style="max-width:500px;margin:20px auto;"></div></section>
+<section id="booyah"><h2>Booyah DP Maker</h2>
+<input id="dpName" value="Rithu" style="padding:14px;width:85%;max-width:450px;background:black;color:white;border:1px solid #ff0033;border-radius:10px;text-align:center;"><br><br>
+<button onclick="genDP()">DP Create</button>
+<div id="dpBox" style="max-width:420px;margin:20px auto;"></div></section>
+<section id="bio"><h2>Bio Generator</h2>
+<input id="bioName" value="Rithu">
+<button onclick="genBio()">Create Bio</button>
+<div id="bioBox"></div></section>
+<section id="color"><h2>Bio Colour Codes</h2>
+<p>Click a colour to copy its code</p>
+<div id="colorBox" style="max-width:550px;margin:auto;"></div>
+<p id="colorMsg"></p></section>
+<section id="region"><h2>Free Fire Regions</h2>
+<p>Select your region</p>
+<select id="regionSel" style="padding:14px;background:black;color:white;border:1px solid #ff0033;border-radius:10px;">
+<option>Sri Lanka 🇱🇰</option><option>India 🇮🇳</option><option>Singapore 🇸🇬</option>
+<option>Bangladesh 🇧🇩</option><option>Nepal 🇳🇵</option><option>Pakistan 🇵🇰</option>
+<option>Indonesia 🇮🇩</option><option>Brazil 🇧🇷</option><option>Europe 🇪🇺</option>
+<option>Middle East 🌍</option><option>Thailand 🇹🇭</option><option>Vietnam 🇻🇳</option>
+</select><br><br>
+<button onclick="showRegion()">Show Region</button>
+<div id="regionBox" style="max-width:500px;margin:20px auto;"></div></section>
+<section id="uidcopy"><h2>UID Name Copy</h2>
+<p>Enter UID and player name</p>
+<input id="copyUid" placeholder="UID" style="padding:14px;width:85%;max-width:450px;background:black;color:white;border:1px solid #ff0033;border-radius:10px;text-align:center;"><br><br>
+<input id="copyName" placeholder="Player name" style="padding:14px;width:85%;max-width:450px;background:black;color:white;border:1px solid #ff0033;border-radius:10px;text-align:center;"><br><br>
+<button onclick="showCopyName()">Show Name</button>
+<div id="copyBox" style="max-width:500px;margin:20px auto;"></div></section>

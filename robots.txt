@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://rithu-ff.github.io/sitemap.xml
