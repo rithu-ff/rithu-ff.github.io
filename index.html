@@ -83,6 +83,23 @@ box-shadow:0 0 30px rgba(255,0,51,.35);
 
 <footer>Made by Rithu-FF All in One</footer>
 <script src="script.js"></script>
+<section style="padding:20px;text-align:center">
+<h2 style="color:#ffb300">FONT STYLES PRO</h2>
+<input id="fname" placeholder="Ungal name type pannunga" style="width:90%;padding:14px;border-radius:12px;background:#000;color:#fff;border:1px solid red;text-align:center;font-size:18px">
+<div id="fresults"></div>
+</section>
+<script>
+const maps=[["Bold",0x1D400,0x1D41A],["Italic",0x1D434,0x1D44E],["Bold Italic",0x1D468,0x1D482],["Script",0x1D49C,0x1D4B6],["Bold Script",0x1D4D0,0x1D4EA],["Fraktur",0x1D504,0x1D51E],["Double",0x1D538,0x1D552],["Bold Fraktur",0x1D56C,0x1D586],["Sans",0x1D5A0,0x1D5BA],["Sans Bold",0x1D5D4,0x1D5EE],["Sans Italic",0x1D608,0x1D622],["Mono",0x1D670,0x1D68A]];
+function conv(t,a,b){return [...t].map(c=>{let n=c.charCodeAt(0);if(n>=65&&n<=90)return String.fromCodePoint(a+n-65);if(n>=97&&n<=122)return String.fromCodePoint(b+n-97);return c}).join('')}
+const deco=[["Crown",t=>"♛ "+t+" ♛"],["King",t=>"꧁༺ "+t+" ༻꧂"],["Fire",t=>"🔥 "+t+" 🔥"],["Star",t=>"★ "+t+" ★"],["Sniper",t=>"🎯 "+t+" ☠"],["VIP",t=>"【 "+t+" 】"],["Booyah",t=>"⚡ "+t+" ⚡"],["Devil",t=>"😈 "+t+" 😈"],["Heart",t=>"❤ "+t+" ❤"],["Wing",t=>"꧁ "+t+" ꧂"]];
+document.getElementById('fname').oninput=e=>{
+let t=e.target.value||"RITHU";let out="";
+maps.forEach(m=>{let s=conv(t,m[1],m[2]);out+=box(s)});
+deco.forEach(d=>{maps.slice(0,4).forEach(m=>{out+=box(d[1](conv(t,m[1],m[2])))})});
+document.getElementById('fresults').innerHTML=out};
+function box(s){return `<div onclick="navigator.clipboard.writeText(this.innerText);this.style.borderColor='lime'" style="background:#000;color:#fff;border:1px solid #f00;border-radius:12px;padding:14px;margin:10px 0;font-size:20px;cursor:pointer">${s}</div>`}
+document.getElementById('fname').dispatchEvent(new Event('input'));
+</script>
 </body>
 </html>
 <section>
