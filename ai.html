@@ -11,13 +11,13 @@ header span{color:#ffb300}
 input{flex:1;padding:15px;border-radius:24px;background:#2f2f2f;color:#fff;border:1px solid #444}
 button{background:#fff;color:#000;border:0;width:48px;border-radius:50%;font-size:20px;font-weight:bold}</style></head><body>
 <header>♛ <span>RITHU AI</span> ♛</header>
-<div id="msgs"><div class="msg ai">Vanakkam! Naan Rithu AI. Enna venum-nu kelunga 😎</div></div>
+<div id="msgs"><div class="msg ai">Vanakkam! Hello! Namaste! Naan Rithu AI 🌍 Endha language-layum kelunga, adhe language-la badhil solren 😎</div></div>
 <div id="bar"><input id="text" placeholder="Message Rithu AI..."><button onclick="send()">↑</button></div>
 <script>
 function add(t,c){let d=document.createElement("div");d.className="msg "+c;d.innerText=t;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d}
 async function send(){let q=text.value.trim();if(!q)return;add(q,"me");text.value="";
 let wait=add("Yosikkiren...","ai");
-try{let r=await fetch("https://text.pollinations.ai/"+encodeURIComponent("Reply in Tanglish (Tamil in English letters), friendly and short. User: "+q));
+try{let r=await fetch("https://text.pollinations.ai/"+encodeURIComponent("You are Rithu AI. Detect the user language automatically and reply in the SAME language and script. You know Tamil, Tanglish, English, Hindi, Telugu, Malayalam, Kannada, Urdu, Arabic, French, Spanish and all world languages. Be friendly and short. User: "+q));
 wait.innerText=await r.text()}catch(e){wait.innerText="Sorry, connection problem. Thirumba try pannunga."}
 msgs.scrollTop=msgs.scrollHeight}
 text.onkeydown=e=>{if(e.key=="Enter")send()}
