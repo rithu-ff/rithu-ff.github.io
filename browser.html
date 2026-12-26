@@ -1,0 +1,25 @@
+<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rithu FF Browser</title>
+<style>body{margin:0;background:#000;color:#fff;font-family:sans-serif}
+#bar{display:flex;gap:6px;padding:10px;background:#111}
+input{flex:1;padding:12px;border-radius:20px;border:1px solid red;background:#000;color:#fff}
+button{padding:10px 14px;border:0;border-radius:20px;background:red;color:#fff;font-weight:bold}
+iframe{width:100%;height:calc(100vh - 130px);border:0;background:#fff}
+#home{text-align:center;padding:20px}
+a{display:inline-block;margin:8px;padding:14px 18px;background:#1a1a1a;color:#ffb300;border:1px solid red;border-radius:14px;text-decoration:none}
+</style></head><body>
+<div id="bar"><button onclick="history.back()">◀</button>
+<input id="url" placeholder="Search pannunga illa website type pannunga">
+<button onclick="go()">GO</button><button onclick="showHome()">⌂</button></div>
+<div id="home"><h1>♛ RITHU FF BROWSER ♛</h1>
+<a href="#" onclick="openSite('https://www.youtube.com')">▶ YouTube</a>
+<a href="#" onclick="openSite('https://www.google.com')">🔍 Google</a>
+<a href="#" onclick="openSite('https://rithu-ff.github.io')">🎮 Rithu FF</a>
+<a href="#" onclick="openSite('https://ff.garena.com')">🔥 Free Fire</a></div>
+<iframe id="frame" style="display:none"></iframe>
+<script>
+function openSite(u){home.style.display='none';frame.style.display='block';frame.src=u;url.value=u}
+function showHome(){home.style.display='block';frame.style.display='none'}
+function go(){let v=url.value.trim();if(v.includes('.')&&!v.includes(' ')){if(!v.startsWith('http'))v='https://'+v;openSite(v)}else openSite('https://duckduckgo.com/?q='+encodeURIComponent(v))}
+url.onkeydown=e=>{if(e.key=='Enter')go()}
+</script></body></html>
